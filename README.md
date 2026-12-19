@@ -11,6 +11,8 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#cross-platform-support)
 [![Website](https://img.shields.io/badge/Website-typenull.pages.dev-black)](https://typenull.pages.dev/)
 
+![Typenull Screenshot](images/typenull-en.png)
+
 ---
 
 ## At a Glance
