@@ -9,7 +9,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#cross-platform-support)
-[![Website](https://img.shields.io/badge/Website-typenull.pages.dev-black)](https://typenull.pages.dev/)
+[![Website](https://img.shields.io/badge/Website-typenull.pages.dev-black)](https://typenull.app/)
 
 ![Typenull Screenshot](images/typenull-en.png)
 
@@ -146,7 +146,7 @@ Download pre-built desktop binaries from [GitHub Releases](https://github.com/20
 
 ## Links & Community
 
-- **Official Website:** [typenull.pages.dev](https://typenull.pages.dev/)
+- **Official Website:** [typenull.app](https://typenull.app)
 - **Releases:** [GitHub Releases](https://github.com/2040-hub/typenull/releases)
 - **Issues & Feedback:** [GitHub Issues](https://github.com/2040-hub/typenull/issues)
 - **X (Twitter):** [@dbarobin](https://x.com/dbarobin)
