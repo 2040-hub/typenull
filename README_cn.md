@@ -136,19 +136,6 @@
 
 ## 快速开始
 
-### 30 秒本地启动
-
-```bash
-# 克隆并启动 Web / PWA 应用
-git clone https://github.com/2040-hub/typenull.git
-cd typenull
-npm install
-npm run dev
-
-# 或启动原生桌面应用（macOS / Windows / Linux）
-npm run tauri:dev
-```
-
 ### 下载发行版本
 
 可直接前往 [GitHub Releases](https://github.com/2040-hub/typenull/releases) 下载预编译桌面端安装包。

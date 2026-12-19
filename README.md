@@ -136,19 +136,6 @@ Built with **React**, **TypeScript**, **Tailwind CSS**, and **Tauri v2**.
 
 ## Quick Start
 
-### Run Locally in 30 Seconds
-
-```bash
-# Clone & run the Web / PWA app
-git clone https://github.com/2040-hub/typenull.git
-cd typenull
-npm install
-npm run dev
-
-# Or launch the native desktop app (macOS / Windows / Linux)
-npm run tauri:dev
-```
-
 ### Pre-built Releases
 
 Download pre-built desktop binaries from [GitHub Releases](https://github.com/2040-hub/typenull/releases).
