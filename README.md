@@ -20,7 +20,8 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 - **Up to 99% Cost Savings (BYOK)** — Free open-source app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
 - **Zero Intermediary Servers** — 100% local-first architecture. Direct device-to-provider API calls with zero cloud retention.
 - **6 Platforms, Single Codebase** — Built with React, TypeScript, Tailwind CSS, and Tauri v2 for macOS, Windows, Linux, iOS, Android, and Web (PWA).
-- **Global Hotkeys & Mobile Voice Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system voice keyboards on iOS & Android that work inside any app.
+- **Global Hotkeys & Mobile Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system keyboards on iOS & Android that work inside any app.
+- **Voice, Pinyin & English in One Mobile Keyboard** — Speak or type without switching keyboards. Typing and word suggestions run fully offline.
 - **Transcribe First, Polish Second** — A speech model writes down what you said, then an LLM edits it lightly, keeping your wording, numbers, and negations.
 - **10+ AI Integrations** — Pair any STT engine with any LLM, or run 100% offline with Ollama and Local Whisper.
 - **100% Open Source (MIT)** — Inspect every prompt, fork, and build yourself.
@@ -65,7 +66,7 @@ Highlight or paste existing text and speak an editing instruction, or ask any qu
 
 ## Works Everywhere You Type
 
-One unified, Typeless-style experience across the desktop Floating HUD, the main Voice Studio, the iOS Keyboard Extension, and the Android Voice Keyboard — shared design tokens, a 14-bar tapered waveform, a segmented mode track, and identical stage accents (`Dictating`, `Transcribing`, `Polishing`, `Inserted`).
+One unified, Typeless-style experience across the desktop Floating HUD, the main Voice Studio, the iOS Keyboard Extension, and the Android Keyboard — shared design tokens, a 14-bar tapered waveform, a segmented mode track, and identical stage accents (`Dictating`, `Transcribing`, `Polishing`, `Inserted`).
 
 ### Desktop Global Shortcuts
 
@@ -75,11 +76,25 @@ One unified, Typeless-style experience across the desktop Floating HUD, the main
 | **Windows** | `Win + Shift + D` | `Win + Shift + T` | `Win + Shift + A` | No `Fn` needed; older configs migrate automatically; silent, windowless background auto-paste |
 | **Linux** | `Alt + Space` | `Alt + Shift + Space` | `Alt + A` | Global shortcuts with `xdotool` auto-paste |
 
+On macOS, hotkeys keep working while Typenull is covered by another window, closed to the menu bar, minimized, or hidden, and the app you are typing in keeps the focus. On every desktop platform, the recording capsule appears on the screen you are working on.
+
 All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS, Registry `Run` on Windows, XDG autostart on Linux).
 
-### iOS & Android System Voice Keyboards
+### iOS & Android System Keyboards
 
-- **Dictate in any app** — Switch to the **Typenull** keyboard inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, theme, dictionary, and formatting rules.
+Use the switch at the top right of the keyboard to move between **Voice**, **拼** (Pinyin), and **EN** (English). Typenull remembers the last panel you used.
+
+#### Typing: Pinyin & English
+
+- **Pinyin** — Type whole sentences or just initials (`nh` → 你好), separate syllables with `'` (`xi'an`), and type `v` for ü. Expand the candidate row to see more words; the keyboard learns your picks on the device.
+- **English** — Automatic capitals, caps lock (double-tap Shift), and double-space for a period. Your words are never changed automatically.
+- **Word suggestions** — English offers completions, spelling fixes (`teh` → the, `dont` → don't), and the next word. Pinyin suggests words that often follow what you just entered (测试 → 结果).
+- **Adapts to the field** — Number fields open on digits; email and URL fields open in English instead of Pinyin. Suggestions are off in number, email, URL, and password fields.
+- **Offline and private** — What you type is never sent anywhere. On iOS, typing works without Full Access; voice input still needs it.
+
+#### Voice
+
+- **Dictate in any app** — Open the voice panel inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, theme, dictionary, and formatting rules.
 - **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose.
 - **Foreground-only permission prompt** — Typenull only asks for microphone permission while the Typenull app itself is on screen. Requests from the keyboard are parked and replayed only if you return to Typenull shortly after.
 - **iOS idle auto-release** — iOS shows the microphone indicator while the voice engine is ready. Choose how long the background voice engine stays ready after you leave Typenull or finish a keyboard dictation: `Disabled`, `5 min` (default), `30 min`, `4 hours`, `8 hours`, or `Forever`. When the window elapses, the mic is fully released and the indicator disappears; the next keyboard dictation re-arms automatically.
@@ -97,7 +112,7 @@ All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS
 - **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails while dictating in the main app, the transcript is inserted with a warning.
 - **Personal Dictionary & Contextual Association** — Auto-discovered or manual domain terms, names, and spelling overrides, plus recent dictation context, help repair homophones and technical terms.
 - **Context Personalization** — Tailor tone instructions per workflow: Messaging, Email, Dev tools, AI assistants, Social platforms, and more.
-- **Zero Cloud Server & Local-Only History** — No intermediary server ever touches your audio, transcripts, or API keys. Configurable retention policies (`24h`, `7d`, `30d`, `Forever`) and JSON export stay strictly on your device.
+- **Zero Cloud Server & Local-Only History** — No intermediary server ever touches your audio, transcripts, or API keys, and mobile typing never leaves the device. Configurable retention policies (`24h`, `7d`, `30d`, `Forever`) and JSON export stay strictly on your device.
 - **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile.
 - **Insights & Live Savings Dashboard** — Track words dictated, time saved, average WPM, 28-week activity heatmap, daily streaks, personalization radar, and real-time BYOK cost savings.
 - **Custom Endpoints & Local AI** — Configure any OpenAI-compatible Base URL for Ollama, LM Studio, vLLM, Faster-Whisper, OpenRouter, or SiliconFlow.
@@ -133,7 +148,7 @@ Never get locked into a single vendor's model. Mix and match any STT and LLM pro
 | Provider | Models / Backends | Notes |
 | --- | --- | --- |
 | **OpenAI (ChatGPT)** | `gpt-4o-mini`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4.1` | Fast & reliable prose polishing |
-| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.3 have been retired by Anthropic |
+| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.4 have been retired by Anthropic |
 | **Google (Gemini)** | `gemini-3.5-flash-lite`, `gemini-3.8-flash` | Low-cost, high-speed multilingual editing |
 | **DeepSeek** | `deepseek-flash`, `deepseek-v4-pro` | Strong bilingual editing at low cost; the retired `deepseek-chat` / `deepseek-reasoner` migrate automatically |
 | **Custom OpenAI-Compatible** | Ollama (`qwen2.5`, `llama3.2`), OpenRouter, SiliconFlow (`DeepSeek-V3`), LM Studio, vLLM | Full Custom Base URL support for proxies & self-hosting |
@@ -168,8 +183,8 @@ Built with **React**, **TypeScript**, **Tailwind CSS**, and **Tauri v2**.
 | **macOS** | Tauri v2 Desktop | `Fn` global hotkeys | Native clipboard, CORS-free Rust HTTP proxy, HID-level `Fn` hotkeys, launch at login, Accessibility auto-paste |
 | **Windows** | Tauri v2 Desktop | `Win + Shift + D / T / A` | Native clipboard, CORS-free Rust HTTP proxy, launch at login, silent hidden-window auto-paste |
 | **Linux** | Tauri v2 Desktop | `Alt + Space` / `Alt + Shift + Space` / `Alt + A` | Native clipboard, CORS-free Rust HTTP proxy, XDG autostart, `xdotool` auto-paste |
-| **iOS** | Tauri v2 Mobile + Keyboard Extension | System voice keyboard | Resident `AVAudioEngine` voice bridge that recovers after calls / route changes, configurable idle mic release, synced theme & config, keyboard dictations synced to History |
-| **Android** | Tauri v2 Mobile + System IME | System voice keyboard | Edge-to-edge UI, vector keyboard icons, mic released on keyboard hide or app background, synced theme & config, keyboard dictations synced to History |
+| **iOS** | Tauri v2 Mobile + Keyboard Extension | System keyboard: Voice / Pinyin / English | Offline typing & suggestions, resident `AVAudioEngine` voice bridge that recovers after calls / route changes, configurable idle mic release, synced theme & config, keyboard dictations synced to History |
+| **Android** | Tauri v2 Mobile + System IME | System keyboard: Voice / Pinyin / English | Offline typing & suggestions, edge-to-edge UI, vector keyboard icons, mic released on keyboard hide or app background, synced theme & config, keyboard dictations synced to History |
 | **Web** | Vite / PWA | In-app shortcuts | Works immediately in any modern browser, with zero-key Web Speech fallback for instant testing |
 
 ---
@@ -197,8 +212,8 @@ Open **Providers & API**, choose an STT and an LLM provider, and enter your API 
 
 ### 3. Start speaking
 
-- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app.
-- **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. After updating Typenull, open the main app once to sync new settings to the keyboard.
+- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work.
+- **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. On iOS, also turn on **Allow Full Access** to use voice input. After updating Typenull, open the main app once to sync new settings to the keyboard.
 
 ---
 
@@ -216,3 +231,5 @@ Open **Providers & API**, choose an STT and an LLM provider, and enter your API 
 ## License
 
 Open source under the [MIT License](LICENSE).
+
+The keyboard dictionaries are built from AOSP PinyinIME and LatinIME (Apache 2.0), [jieba](https://github.com/fxsjy/jieba), [phrase-pinyin-data](https://github.com/mozillazg/phrase-pinyin-data), [pinyin-data](https://github.com/mozillazg/pinyin-data), and [LCCC](https://github.com/thu-coai/CDial-GPT) (MIT), and [Tatoeba](https://tatoeba.org) sentences (CC BY 2.0 FR). Only words and word statistics are included, never the source sentences.
