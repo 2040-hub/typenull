@@ -9,7 +9,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#cross-platform-support)
-[![Website](https://img.shields.io/badge/Website-typenull.pages.dev-black)](https://typenull.app/)
+[![Website](https://img.shields.io/badge/Website-typenull.app-black)](https://typenull.app/)
 
 ![Typenull Screenshot](images/typenull-en.png)
 
@@ -21,7 +21,8 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 - **Zero Intermediary Servers** — 100% local-first architecture. Direct device-to-provider API calls with zero cloud retention.
 - **6 Platforms, Single Codebase** — Built with React, TypeScript, Tailwind CSS, and Tauri v2 for macOS, Windows, Linux, iOS, Android, and Web (PWA).
 - **Global Hotkeys & Mobile Voice Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system voice keyboards on iOS & Android that work inside any app.
-- **10+ AI Integrations** — Combine the fastest STT with the smartest LLM, or run 100% offline with Ollama and Local Whisper.
+- **Transcribe First, Polish Second** — A speech model writes down what you said, then an LLM edits it lightly, keeping your wording, numbers, and negations.
+- **10+ AI Integrations** — Pair any STT engine with any LLM, or run 100% offline with Ollama and Local Whisper.
 - **100% Open Source (MIT)** — Inspect every prompt, fork, and build yourself.
 
 ---
@@ -79,9 +80,9 @@ All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS
 ### iOS & Android System Voice Keyboards
 
 - **Dictate in any app** — Switch to the **Typenull** keyboard inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, theme, dictionary, and formatting rules.
-- **On-demand microphone** — The mic is acquired only while you are actively dictating and released as soon as the keyboard closes or goes idle, so no microphone indicator lingers in the status bar.
+- **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose.
 - **Foreground-only permission prompt** — Typenull only asks for microphone permission while the Typenull app itself is on screen. Requests from the keyboard are parked and replayed only if you return to Typenull shortly after.
-- **iOS idle auto-release** — Choose how long the background voice engine stays ready after you leave Typenull or finish a keyboard dictation: `Disabled`, `5 min` (default), `30 min`, `4 hours`, `8 hours`, or `Forever`. When the window elapses, the mic is fully released and the indicator disappears; the next keyboard dictation re-arms automatically.
+- **iOS idle auto-release** — iOS shows the microphone indicator while the voice engine is ready. Choose how long the background voice engine stays ready after you leave Typenull or finish a keyboard dictation: `Disabled`, `5 min` (default), `30 min`, `4 hours`, `8 hours`, or `Forever`. When the window elapses, the mic is fully released and the indicator disappears; the next keyboard dictation re-arms automatically.
 - **Android lifecycle release** — Leaving the app immediately releases any in-app recording, driven by the native Activity lifecycle.
 - **Keyboard history sync** — Every keyboard dictation (completed or failed) is queued in a crash-safe local outbox and merged into the main app's History, Insights, Personalization, and cost savings the next time you open it — deduplicated and never lost.
 
@@ -89,10 +90,12 @@ All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS
 
 ## Why Typenull
 
-- **Bring Your Own API Keys (BYOK)** — Pair any Speech-to-Text engine with any LLM polisher, or enable **Gemini Native Audio** single-pass mode. Pay providers directly at cost.
+- **Bring Your Own API Keys (BYOK)** — Pair any Speech-to-Text engine with any LLM polisher, and pay providers directly at cost.
+- **Built for Recognition Accuracy** — Dictionary terms go to the native vocabulary fields of `gemini-transcribe-1` and `gpt-transcribe`, and manually added terms take priority over auto-learned ones. If short phrases are recognized in the wrong language, set your **Main spoken language**; English terms can still be mixed in.
+- **Cleaner Audio for Gemini** — The main app converts recordings to 16 kHz mono WAV and boosts quiet speech before sending them to Gemini.
 - **Deterministic Typography** — Pangu-style CJK–Latin and number spacing out of the box, while protecting URLs, emails, inline code, and fenced code blocks.
-- **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and local IndexedDB audio cache so failed runs never cost you a recording.
-- **Personal Dictionary & Contextual Association** — Auto-discovered or manual domain terms, names, and spelling overrides, plus recent dictation context, injected directly into STT and LLM prompts to repair homophones and technical terms.
+- **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails while dictating in the main app, the transcript is inserted with a warning.
+- **Personal Dictionary & Contextual Association** — Auto-discovered or manual domain terms, names, and spelling overrides, plus recent dictation context, help repair homophones and technical terms.
 - **Context Personalization** — Tailor tone instructions per workflow: Messaging, Email, Dev tools, AI assistants, Social platforms, and more.
 - **Zero Cloud Server & Local-Only History** — No intermediary server ever touches your audio, transcripts, or API keys. Configurable retention policies (`24h`, `7d`, `30d`, `Forever`) and JSON export stay strictly on your device.
 - **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile.
@@ -105,25 +108,34 @@ All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS
 
 Never get locked into a single vendor's model. Mix and match any STT and LLM provider, or run 100% locally.
 
+### Recommended Combinations
+
+| Goal | STT | LLM |
+| --- | --- | --- |
+| **Best value, mixed Chinese + English** | `gemini-transcribe-1` | `deepseek-flash` |
+| **Alternative on OpenAI** | `gpt-transcribe` | `deepseek-flash` |
+
 ### Speech-to-Text (STT)
 
 | Provider | Models / Backends | Notes |
 | --- | --- | --- |
-| **Google Gemini Native Audio** | `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash` | Supports Single-Pass audio-to-polished-text |
-| **OpenAI** | `gpt-4o-mini-transcribe`, `gpt-4o-transcribe`, `whisper-1` | High-accuracy cloud transcription |
+| **Google Gemini** | `gemini-transcribe-1` (recommended), `gemini-3.8-flash`, `gemini-3.5-flash-lite` | Dedicated speech model with vocabulary and language hints; the general Flash models mishear more |
+| **OpenAI** | `gpt-transcribe` (default), `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `whisper-1` | Native keyword and language hints with `gpt-transcribe`; the other three shut down on 2027-02-26 |
 | **Groq Whisper** | `whisper-large-v3-turbo`, `whisper-large-v3` | Ultra-low-latency Whisper inference |
 | **Deepgram Nova** | `nova-3`, `nova-2` | Fast, accurate audio transcription |
 | **Custom OpenAI-Compatible STT** | Local Whisper, Faster-Whisper, SiliconFlow (`SenseVoiceSmall`) | Full Custom Base URL support |
-| **Browser Web Speech API** | Built-in browser speech recognition | Zero-key local fallback for instant testing |
+| **Browser Web Speech API** | Built-in browser speech recognition | No API key needed; for quick testing in the main app |
+
+> **Gemini Single-Pass** is optional and off by default. It skips the separate LLM step for lower latency, at the cost of accuracy.
 
 ### AI Polish / Edit / Translate (LLM)
 
 | Provider | Models / Backends | Notes |
 | --- | --- | --- |
 | **OpenAI (ChatGPT)** | `gpt-4o-mini`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4.1` | Fast & reliable prose polishing |
-| **Anthropic (Claude)** | `claude-3-5-haiku-latest`, `claude-sonnet-4`, `claude-3-7-sonnet-latest` | Natural, nuanced writing and editing |
-| **Google (Gemini)** | `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash` | Low-cost, high-speed multilingual editing |
-| **DeepSeek** | `deepseek-chat`, `deepseek-reasoner` | Strong bilingual & cost-effective reasoning |
+| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.3 have been retired by Anthropic |
+| **Google (Gemini)** | `gemini-3.5-flash-lite`, `gemini-3.8-flash` | Low-cost, high-speed multilingual editing |
+| **DeepSeek** | `deepseek-flash`, `deepseek-v4-pro` | Strong bilingual editing at low cost; the retired `deepseek-chat` / `deepseek-reasoner` migrate automatically |
 | **Custom OpenAI-Compatible** | Ollama (`qwen2.5`, `llama3.2`), OpenRouter, SiliconFlow (`DeepSeek-V3`), LM Studio, vLLM | Full Custom Base URL support for proxies & self-hosting |
 
 ---
@@ -164,9 +176,29 @@ Built with **React**, **TypeScript**, **Tailwind CSS**, and **Tauri v2**.
 
 ## Quick Start
 
-### Pre-built Releases
+### 1. Download
 
-Download pre-built desktop binaries from [GitHub Releases](https://github.com/2040-hub/typenull/releases).
+Get the latest build from [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest):
+
+| Platform | File |
+| --- | --- |
+| **macOS** (Apple Silicon) | `Typenull_<version>_macos_arm64.dmg` |
+| **macOS** (Intel) | `Typenull_<version>_macos_x64.dmg` |
+| **Windows** (x64) | `Typenull_<version>_x64-setup.exe` |
+| **Linux** (x64) | `Typenull_<version>_amd64.AppImage` or `Typenull_<version>_amd64.deb` |
+| **Android** (arm64) | `Typenull_<version>_android_arm64.apk` |
+| **iOS** (arm64) | `Typenull_<version>_ios_arm64_unsigned.ipa` (unsigned, sideload required) |
+
+> The macOS and Windows builds are not notarized or code-signed, so your system may show a security warning on first launch.
+
+### 2. Add your API keys
+
+Open **Providers & API**, choose an STT and an LLM provider, and enter your API keys. Use **Test connection** to check the LLM. To try dictation without an STT key, select **Browser Web Speech**.
+
+### 3. Start speaking
+
+- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app.
+- **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. After updating Typenull, open the main app once to sync new settings to the keyboard.
 
 ---
 

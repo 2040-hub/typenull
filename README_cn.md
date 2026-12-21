@@ -9,7 +9,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#全平台支持)
-[![Website](https://img.shields.io/badge/Website-typenull.pages.dev-black)](https://typenull.app/)
+[![Website](https://img.shields.io/badge/Website-typenull.app-black)](https://typenull.app/)
 
 ![Typenull 产品截图](images/typenull-zh.png)
 
@@ -21,7 +21,8 @@
 - **零中转服务器，100% 本地隐私** — 设备直连你指定的 AI 接口，API Key、历史记录与音频仅保存在本机，零云端留存。
 - **单一代码库覆盖 6 大平台** — 基于 React + TypeScript + Tailwind CSS + Tauri v2 构建，全面覆盖 macOS、Windows、Linux、iOS、Android 与 Web（PWA）。
 - **全局快捷键与手机语音键盘** — macOS 原生 `Fn` 热键，Windows / Linux 贴合系统习惯的快捷键，iOS 与 Android 系统语音键盘可在任意 App 中使用。
-- **10+ 主流 AI 引擎自由组合** — 自由搭配最快的 STT 与最懂你的 LLM，或通过 Ollama 与本地 Whisper 全程离线运行。
+- **先转写，后润色** — 语音模型先写下你说的内容，再由 LLM 轻度编辑，保留原有的用词、数字和否定表达。
+- **10+ 主流 AI 引擎自由组合** — 任意搭配 STT 与 LLM，或通过 Ollama 与本地 Whisper 全程离线运行。
 - **100% MIT 开源可审计** — 提示词与网络请求完全透明，可自由审查、二次开发与自行构建。
 
 ---
@@ -79,9 +80,9 @@
 ### iOS 与 Android 系统语音键盘
 
 - **任意 App 内语音输入** — 在微信、WhatsApp、浏览器、备忘录等任意 App 中切换到 **Typenull** 键盘，一键完成语音输入、翻译或选中编辑，自动同步本机 BYOK API Key、主题外观、词典与排版规则。
-- **麦克风按需获取** — 仅在实际录音时启用麦克风，键盘收起或空闲后立即释放，手机顶部不会常驻麦克风提示。
+- **麦克风按需获取** — Android 仅在录音时启用麦克风，键盘收起即释放；iOS 由后台语音引擎保证键盘听写即开即用，并在你设定的空闲时长后释放麦克风。
 - **仅前台申请权限** — 只有 Typenull App 停留在前台时才会弹出麦克风授权；来自键盘的请求会被暂存，仅在你短时间内回到 Typenull 时才继续。
-- **iOS 空闲自动释放** — 可选择离开 Typenull 或键盘听写结束后语音引擎保持就绪的时长：`禁用`、`5 分钟`（默认）、`30 分钟`、`4 小时`、`8 小时` 或 `永久`。到时后麦克风完全释放、顶部提示消失，下次键盘听写会自动重新激活。
+- **iOS 空闲自动释放** — 语音引擎就绪期间，iOS 会显示麦克风提示。可选择离开 Typenull 或键盘听写结束后语音引擎保持就绪的时长：`禁用`、`5 分钟`（默认）、`30 分钟`、`4 小时`、`8 小时` 或 `永久`。到时后麦克风完全释放、顶部提示消失，下次键盘听写会自动重新激活。
 - **Android 生命周期释放** — 离开 App 时基于原生 Activity 生命周期立即释放录音，不残留麦克风提示。
 - **键盘记录同步** — 键盘中的每一次语音输入（成功或失败）都会先写入防崩溃的本地待同步队列，下次打开主 App 时合并到历史记录、数据洞察、场景个性化与成本节省中，按 ID 去重，绝不丢失。
 
@@ -89,10 +90,12 @@
 
 ## 为什么选择 Typenull
 
-- **自带主流 AI API Key（BYOK）** — 自由搭配任意语音识别（STT）与大模型润色（LLM），或启用 **Gemini 原生音频**单次直出模式，按官方成本付费。
+- **自带主流 AI API Key（BYOK）** — 自由搭配任意语音识别（STT）与大模型润色（LLM），直接按服务商官方价格付费。
+- **为识别准确性优化** — 词典词条会传入 `gemini-transcribe-1` 与 `gpt-transcribe` 的原生词汇字段，手动添加的词条优先于自动学习的词条。如果短句被识别成其他语言，可指定**主要口述语言**，仍可夹杂英文术语。
+- **发送给 Gemini 的音频更干净** — 主应用会先将录音转换为 16 kHz 单声道 WAV，并提升过小的音量，再发送给 Gemini。
 - **确定性自然排版引擎** — 内置盘古风格中英文与数字自动空格，同时严格保护 URL、邮箱、行内代码与代码块不被误改。
-- **高健壮性录音与重试管线** — 内置最短时长保护、RMS 静音检测、24 MB 体积保护、429/5xx 指数退避重试与本地 IndexedDB 音频缓存，失败可直接回放或一键重试。
-- **个人专属词典与上下文联想** — 自动发现或手动添加专有名词、人名、术语与替换映射，并结合近期听写上下文，直接注入 STT 与 LLM 提示词，精准修复同音词与英文术语。
+- **高健壮性录音与重试管线** — 内置最短时长保护、RMS 静音检测、24 MB 体积保护、429/5xx 指数退避重试与本地 IndexedDB 音频缓存，失败后可直接回放或一键重试，无需重新录音。在主应用中语音输入时，如果 AI 润色失败，会填入识别原文并给出提示。
+- **个人专属词典与上下文联想** — 自动发现或手动添加专有名词、人名、术语与替换映射，并结合近期听写上下文，帮助修复同音词与英文术语。
 - **分场景语气个性化** — 为即时通讯、邮件、开发工具、AI 助手、社交平台等不同场景分别定制语气与排版指令。
 - **无中转服务器，纯本地历史记录** — 你的音频、转写文本和 API Key 永不经过任何第三方中转服务器。支持 `24 小时` / `7 天` / `30 天` / `永久` 保留策略及 JSON 导出。
 - **中英双语与自适应主题** — 完整支持简体中文 / English 界面切换，以及跟随系统 / 浅色 / 深色模式，桌面与移动端均清晰易用。
@@ -105,25 +108,34 @@
 
 拒绝黑盒绑定。将最快的语音识别与最懂你的大模型自由组合，或全程离线本地运行。
 
+### 推荐组合
+
+| 目标 | STT | LLM |
+| --- | --- | --- |
+| **性价比最佳，适合中英混说** | `gemini-transcribe-1` | `deepseek-flash` |
+| **使用 OpenAI 的备选方案** | `gpt-transcribe` | `deepseek-flash` |
+
 ### 语音识别引擎（STT）
 
 | 服务商 | 模型 / 后端 | 说明 |
 | --- | --- | --- |
-| **Google Gemini 原生音频** | `gemini-2.5-flash`、`gemini-2.5-pro`、`gemini-2.0-flash` | 支持单次直出模式：一步完成识别与润色 |
-| **OpenAI** | `gpt-4o-mini-transcribe`、`gpt-4o-transcribe`、`whisper-1` | 高准确度云端语音转写 |
+| **Google Gemini** | `gemini-transcribe-1`（推荐）、`gemini-3.8-flash`、`gemini-3.5-flash-lite` | 专用语音识别模型，支持词汇与语言提示；通用 Flash 模型更容易听错 |
+| **OpenAI** | `gpt-transcribe`（默认）、`gpt-4o-transcribe`、`gpt-4o-mini-transcribe`、`whisper-1` | `gpt-transcribe` 原生支持关键词与语言提示；其余三个模型将于 2027-02-26 下线 |
 | **Groq Whisper** | `whisper-large-v3-turbo`、`whisper-large-v3` | 超低延迟 Whisper 推理 |
 | **Deepgram Nova** | `nova-3`、`nova-2` | 低延迟、高准确度音频转写 |
 | **自定义 OpenAI 兼容 STT** | 本地 Whisper、Faster-Whisper、SiliconFlow（`SenseVoiceSmall`） | 完整支持自定义 Base URL |
-| **浏览器 Web Speech API** | 浏览器内置语音识别 | 免 API Key 本地回退，开箱即可体验 |
+| **浏览器 Web Speech API** | 浏览器内置语音识别 | 无需 API Key，适合在主应用中快速体验 |
+
+> **Gemini 单次直出**为可选模式，默认关闭。开启后会跳过单独的 LLM 润色步骤，延迟更低，但准确性较差。
 
 ### AI 润色 / 编辑 / 翻译（LLM）
 
 | 服务商 | 模型 / 后端 | 说明 |
 | --- | --- | --- |
 | **OpenAI (ChatGPT)** | `gpt-4o-mini`、`gpt-4.1-mini`、`gpt-4o`、`gpt-4.1` | 快速稳定的书面文本润色 |
-| **Anthropic (Claude)** | `claude-3-5-haiku-latest`、`claude-sonnet-4`、`claude-3-7-sonnet-latest` | 自然细腻的写作与改写体验 |
-| **Google (Gemini)** | `gemini-2.5-flash`、`gemini-2.5-pro`、`gemini-2.0-flash` | 低成本、高速多语言编辑与翻译 |
-| **DeepSeek** | `deepseek-chat`、`deepseek-reasoner` | 优秀的中文与双语高性价比模型 |
+| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | 自然细腻的写作与改写体验。需手动填写此模型 ID：v1.4.3 内置的 Claude 预设模型已被 Anthropic 下线 |
+| **Google (Gemini)** | `gemini-3.5-flash-lite`、`gemini-3.8-flash` | 低成本、高速多语言编辑与翻译 |
+| **DeepSeek** | `deepseek-flash`、`deepseek-v4-pro` | 中英双语表现优秀、性价比高；已下线的 `deepseek-chat` / `deepseek-reasoner` 会自动迁移 |
 | **自定义 OpenAI 兼容接口** | Ollama（`qwen2.5`、`llama3.2`）、OpenRouter、SiliconFlow（`DeepSeek-V3`）、LM Studio、vLLM | 支持自定义 Base URL，兼容中转代理与私有部署 |
 
 ---
@@ -164,9 +176,29 @@
 
 ## 快速开始
 
-### 下载发行版本
+### 1. 下载安装
 
-可直接前往 [GitHub Releases](https://github.com/2040-hub/typenull/releases) 下载预编译桌面端安装包。
+前往 [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest) 下载最新版本：
+
+| 平台 | 文件 |
+| --- | --- |
+| **macOS**（Apple 芯片） | `Typenull_<version>_macos_arm64.dmg` |
+| **macOS**（Intel） | `Typenull_<version>_macos_x64.dmg` |
+| **Windows**（x64） | `Typenull_<version>_x64-setup.exe` |
+| **Linux**（x64） | `Typenull_<version>_amd64.AppImage` 或 `Typenull_<version>_amd64.deb` |
+| **Android**（arm64） | `Typenull_<version>_android_arm64.apk` |
+| **iOS**（arm64） | `Typenull_<version>_ios_arm64_unsigned.ipa`（未签名，需自行侧载） |
+
+> macOS 与 Windows 安装包未经公证或代码签名，首次启动时系统可能会显示安全提示。
+
+### 2. 配置 API Key
+
+打开 **AI 接口配置**，选择 STT 与 LLM 服务商并填入 API Key，可点击**测试连接**检查 LLM 是否可用。如果暂时没有 STT 的 API Key，可选择**浏览器 Web Speech** 体验语音输入。
+
+### 3. 开始使用
+
+- **桌面端：** 在任意 App 中按下对应平台的[全局快捷键](#桌面端全局快捷键)。
+- **iOS / Android：** 在系统设置中启用 **Typenull** 键盘，然后在任意 App 中切换使用。更新 Typenull 后，请先打开一次主应用，将新配置同步到键盘。
 
 ---
 
