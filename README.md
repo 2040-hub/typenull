@@ -23,6 +23,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 - **Global Hotkeys & Mobile Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system keyboards on iOS & Android that work inside any app.
 - **Voice, Pinyin & English in One Mobile Keyboard** — Speak or type without switching keyboards. Typing and word suggestions run fully offline.
 - **Transcribe First, Polish Second** — A speech model writes down what you said, then an LLM edits it lightly, keeping your wording, numbers, and negations.
+- **Edit or Ask by Voice** — Select text and say what to change, or ask a question about it. On mobile, this also works with text you copied from a message or web page.
 - **10+ AI Integrations** — Pair any STT engine with any LLM, or run 100% offline with Ollama and Local Whisper.
 - **100% Open Source (MIT)** — Inspect every prompt, fork, and build yourself.
 
@@ -54,7 +55,7 @@ Configure up to 3 quick-switch target languages while keeping technical terms, c
 
 ### 3. Ask & Edit — Ask anything & Speak to Edit
 
-Highlight or paste existing text and speak an editing instruction, or ask any question directly by voice for paste-ready output.
+Select text and say how to change it, or ask any question by voice. An edit replaces the selected text; an answer about it is added below, so the original stays in place.
 
 - **Draft + Spoken Command:**
   > Draft: "Hey I might be late to the sync cuz my build broke."
@@ -94,8 +95,11 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 
 #### Voice
 
-- **Dictate in any app** — Open the voice panel inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, theme, dictionary, and formatting rules.
-- **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose.
+- **Dictate in any app** — Open the voice panel inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, dictionary, and formatting rules.
+- **Select to edit** — Selecting text in the input field switches from Dictate to Ask automatically; deselecting it switches back.
+- **Edit or ask about copied text** — For text outside the input field, such as a message you received, copy it, tap the copied-text button above the microphone, and say what you want. The result is inserted at your cursor. The copied text is read only when you start speaking; iOS may ask for permission to paste.
+- **More room for the microphone** — Voice modes and the keyboard switch share one slim row, with a larger microphone button below. On iOS, the keyboard uses the system background and matches the light or dark style of the current field, including in Spotlight.
+- **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose. If the engine is asleep, the keyboard opens Typenull right away to restart it.
 - **Foreground-only permission prompt** — Typenull only asks for microphone permission while the Typenull app itself is on screen. Requests from the keyboard are parked and replayed only if you return to Typenull shortly after.
 - **iOS idle auto-release** — iOS shows the microphone indicator while the voice engine is ready. Choose how long the background voice engine stays ready after you leave Typenull or finish a keyboard dictation: `Disabled`, `5 min` (default), `30 min`, `4 hours`, `8 hours`, or `Forever`. When the window elapses, the mic is fully released and the indicator disappears; the next keyboard dictation re-arms automatically.
 - **Android lifecycle release** — Leaving the app immediately releases any in-app recording, driven by the native Activity lifecycle.
@@ -107,13 +111,14 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 
 - **Bring Your Own API Keys (BYOK)** — Pair any Speech-to-Text engine with any LLM polisher, and pay providers directly at cost.
 - **Built for Recognition Accuracy** — Dictionary terms go to the native vocabulary fields of `gemini-transcribe-1` and `gpt-transcribe`, and manually added terms take priority over auto-learned ones. If short phrases are recognized in the wrong language, set your **Main spoken language**; English terms can still be mixed in.
-- **Cleaner Audio for Gemini** — The main app converts recordings to 16 kHz mono WAV and boosts quiet speech before sending them to Gemini.
+- **Mixed Chinese + English** — With the interface in Chinese, automatic detection tells `gemini-transcribe-1` and `gpt-transcribe` to expect both languages. The LLM then repairs English words that were misheard as similar-sounding Chinese or English.
+- **Cleaner Audio** — The main app converts recordings to 16 kHz mono WAV and boosts quiet speech before sending them to Gemini. The iOS keyboard also boosts quiet speech, and keeps recording for a moment after you tap stop so the last syllable is not cut off.
 - **Deterministic Typography** — Pangu-style CJK–Latin and number spacing out of the box, while protecting URLs, emails, inline code, and fenced code blocks.
-- **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails while dictating in the main app, the transcript is inserted with a warning.
-- **Personal Dictionary & Contextual Association** — Auto-discovered or manual domain terms, names, and spelling overrides, plus recent dictation context, help repair homophones and technical terms.
+- **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails during dictation, the transcript is inserted with a warning; if Translate or Ask fails, your text is left untouched.
+- **Personal Dictionary & Contextual Association** — Your terms, names, and spelling overrides guide both recognition and polishing, then are enforced on the final text on every platform (`type null` → Typenull, `deep-seek` → DeepSeek), leaving links, emails, and code unchanged. New terms are learned only after they appear in more than one dictation. Recent dictation context also helps repair homophones.
 - **Context Personalization** — Tailor tone instructions per workflow: Messaging, Email, Dev tools, AI assistants, Social platforms, and more.
 - **Zero Cloud Server & Local-Only History** — No intermediary server ever touches your audio, transcripts, or API keys, and mobile typing never leaves the device. Configurable retention policies (`24h`, `7d`, `30d`, `Forever`) and JSON export stay strictly on your device.
-- **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile.
+- **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile. On phones, a floating navigation bar and a dedicated **Settings** tab make every option easy to reach and leave.
 - **Insights & Live Savings Dashboard** — Track words dictated, time saved, average WPM, 28-week activity heatmap, daily streaks, personalization radar, and real-time BYOK cost savings.
 - **Custom Endpoints & Local AI** — Configure any OpenAI-compatible Base URL for Ollama, LM Studio, vLLM, Faster-Whisper, OpenRouter, or SiliconFlow.
 
@@ -148,7 +153,7 @@ Never get locked into a single vendor's model. Mix and match any STT and LLM pro
 | Provider | Models / Backends | Notes |
 | --- | --- | --- |
 | **OpenAI (ChatGPT)** | `gpt-4o-mini`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4.1` | Fast & reliable prose polishing |
-| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.4 have been retired by Anthropic |
+| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.5 have been retired by Anthropic |
 | **Google (Gemini)** | `gemini-3.5-flash-lite`, `gemini-3.8-flash` | Low-cost, high-speed multilingual editing |
 | **DeepSeek** | `deepseek-flash`, `deepseek-v4-pro` | Strong bilingual editing at low cost; the retired `deepseek-chat` / `deepseek-reasoner` migrate automatically |
 | **Custom OpenAI-Compatible** | Ollama (`qwen2.5`, `llama3.2`), OpenRouter, SiliconFlow (`DeepSeek-V3`), LM Studio, vLLM | Full Custom Base URL support for proxies & self-hosting |
@@ -183,7 +188,7 @@ Built with **React**, **TypeScript**, **Tailwind CSS**, and **Tauri v2**.
 | **macOS** | Tauri v2 Desktop | `Fn` global hotkeys | Native clipboard, CORS-free Rust HTTP proxy, HID-level `Fn` hotkeys, launch at login, Accessibility auto-paste |
 | **Windows** | Tauri v2 Desktop | `Win + Shift + D / T / A` | Native clipboard, CORS-free Rust HTTP proxy, launch at login, silent hidden-window auto-paste |
 | **Linux** | Tauri v2 Desktop | `Alt + Space` / `Alt + Shift + Space` / `Alt + A` | Native clipboard, CORS-free Rust HTTP proxy, XDG autostart, `xdotool` auto-paste |
-| **iOS** | Tauri v2 Mobile + Keyboard Extension | System keyboard: Voice / Pinyin / English | Offline typing & suggestions, resident `AVAudioEngine` voice bridge that recovers after calls / route changes, configurable idle mic release, synced theme & config, keyboard dictations synced to History |
+| **iOS** | Tauri v2 Mobile + Keyboard Extension | System keyboard: Voice / Pinyin / English | Offline typing & suggestions, resident `AVAudioEngine` voice bridge that recovers after calls / route changes, configurable idle mic release, system-matched keyboard appearance, synced config, keyboard dictations synced to History |
 | **Android** | Tauri v2 Mobile + System IME | System keyboard: Voice / Pinyin / English | Offline typing & suggestions, edge-to-edge UI, vector keyboard icons, mic released on keyboard hide or app background, synced theme & config, keyboard dictations synced to History |
 | **Web** | Vite / PWA | In-app shortcuts | Works immediately in any modern browser, with zero-key Web Speech fallback for instant testing |
 
@@ -213,7 +218,7 @@ Open **Providers & API**, choose an STT and an LLM provider, and enter your API 
 ### 3. Start speaking
 
 - **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work.
-- **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. On iOS, also turn on **Allow Full Access** to use voice input. After updating Typenull, open the main app once to sync new settings to the keyboard.
+- **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. On iOS, also turn on **Allow Full Access** to use voice input. After updating Typenull, open the main app once to sync new settings and dictionary rules to the keyboard.
 
 ---
 
