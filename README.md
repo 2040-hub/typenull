@@ -3,7 +3,7 @@
 > **Speak, Don't Type.**
 > **Typenull, the AI voice keyboard you actually control.**
 
-An open-source, privacy-first, cross-platform AI voice dictation & polishing app powered by your own API keys (BYOK). Mix and match OpenAI, Claude, Gemini, DeepSeek, Groq, or local Ollama — saving up to **99%** compared to commercial subscriptions.
+An open-source, privacy-first, cross-platform AI voice dictation & polishing app powered by your own API keys (BYOK). Mix and match OpenAI, Claude, Gemini, DeepSeek, Groq, or local Ollama — typically saving **over 90%** compared to a $30/month subscription. No account needed; an optional one adds hosted AI and sync.
 
 [English](README.md) | [简体中文](README_cn.md)
 
@@ -17,11 +17,12 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 
 ## At a Glance
 
-- **Up to 99% Cost Savings (BYOK)** — Free open-source app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
-- **Zero Intermediary Servers** — 100% local-first architecture. Direct device-to-provider API calls with zero cloud retention.
+- **Typically Over 90% Cheaper (BYOK)** — Free open-source app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
+- **No Server in Between with Your Own Keys** — Audio and text go straight from your device to the AI providers you choose. History and dictionary stay on your device.
+- **Optional Account** — Prefer no setup? Sign in with an email code to use hosted AI without API keys, and sync history and dictionary between devices on a paid plan.
 - **6 Platforms, Single Codebase** — Built with React, TypeScript, Tailwind CSS, and Tauri v2 for macOS, Windows, Linux, iOS, Android, and Web (PWA).
 - **Global Hotkeys & Mobile Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system keyboards on iOS & Android that work inside any app.
-- **Voice, Pinyin & English in One Mobile Keyboard** — Speak or type without switching keyboards. Typing and word suggestions run fully offline.
+- **Voice, Pinyin & English in One Mobile Keyboard** — Speak or type without switching keyboards. Typing and word suggestions run fully offline and use your personal dictionary.
 - **Transcribe First, Polish Second** — A speech model writes down what you said, then an LLM edits it lightly, keeping your wording, numbers, and negations.
 - **Edit or Ask by Voice** — Select text and say what to change, or ask a question about it. On mobile, this also works with text you copied from a message or web page.
 - **10+ AI Integrations** — Pair any STT engine with any LLM, or run 100% offline with Ollama and Local Whisper.
@@ -38,11 +39,11 @@ Switch seamlessly between dictation, real-time voice translation, and spoken edi
 Automatically removes filler words, resolves mid-sentence self-corrections, formats lists, and applies Pangu CJK–Latin spacing.
 
 - **Spoken Input:**
-  > "Um, let's ship v1.2 tomorrow—actually no, make that Friday afternoon. Two things: first, test Claude and DeepSeek latency, second, update the README with 99% cost savings."
+  > "Um, let's ship v1.2 tomorrow—actually no, make that Friday afternoon. Two things: first, test Claude and DeepSeek latency, second, update the README with the 90% cost savings."
 - **Typenull Output:**
   > Let's ship v1.2 on Friday afternoon. Two things:
   > 1. Test Claude and DeepSeek latency.
-  > 2. Update the README with 99% cost savings.
+  > 2. Update the README with the 90% cost savings.
 
 ### 2. Translate — Real-time voice-to-text translation
 
@@ -87,23 +88,25 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 
 #### Typing: Pinyin & English
 
-- **Pinyin** — Type whole sentences or just initials (`nh` → 你好), separate syllables with `'` (`xi'an`), and type `v` for ü. Expand the candidate row to see more words; the keyboard learns your picks on the device.
+- **Pinyin** — The letters you type appear underlined in the text field, leaving the whole bar above the keys for candidates. Type whole sentences or just initials (`nh` → 你好), separate syllables with `'` (`xi'an`), and type `v` for ü. Expand the candidate row to see more words; the keyboard learns your picks on the device.
 - **English** — Automatic capitals, caps lock (double-tap Shift), and double-space for a period. Your words are never changed automatically.
+- **Your dictionary while typing** — Words from your personal dictionary are offered first, also inside a sentence: `wenbin` → 温斌, `typen` → Typenull, `gpt` → GPT-5. Up to 1,000 words are used, manually added ones first.
 - **Word suggestions** — English offers completions, spelling fixes (`teh` → the, `dont` → don't), and the next word. Pinyin suggests words that often follow what you just entered (测试 → 结果).
 - **Adapts to the field** — Number fields open on digits; email and URL fields open in English instead of Pinyin. Suggestions are off in number, email, URL, and password fields.
 - **Offline and private** — What you type is never sent anywhere. On iOS, typing works without Full Access; voice input still needs it.
 
 #### Voice
 
-- **Dictate in any app** — Open the voice panel inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using your synced BYOK API keys, dictionary, and formatting rules.
+- **Dictate in any app** — Open the voice panel inside WeChat, WhatsApp, Chrome, Notes, or any other app to dictate, translate, or speak-to-edit with one tap, using the API keys or account, dictionary, and formatting rules from the Typenull app.
 - **Select to edit** — Selecting text in the input field switches from Dictate to Ask automatically; deselecting it switches back.
 - **Edit or ask about copied text** — For text outside the input field, such as a message you received, copy it, tap the copied-text button above the microphone, and say what you want. The result is inserted at your cursor. The copied text is read only when you start speaking; iOS may ask for permission to paste.
 - **More room for the microphone** — Voice modes and the keyboard switch share one slim row, with a larger microphone button below. On iOS, the keyboard uses the system background and matches the light or dark style of the current field, including in Spotlight.
-- **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose. If the engine is asleep, the keyboard opens Typenull right away to restart it.
+- **On-demand microphone** — On Android, the mic is acquired only while you are dictating and released when the keyboard hides. On iOS, a background voice engine keeps keyboard dictation instant and releases the mic after an idle period you choose.
+- **Automatic return on iOS** — If the voice engine is asleep, the keyboard opens Typenull to restart it, and Typenull goes straight back to the app you came from. Recording starts only once you are back there. If Typenull cannot tell which app that was, it asks you to switch back yourself.
 - **Foreground-only permission prompt** — Typenull only asks for microphone permission while the Typenull app itself is on screen. Requests from the keyboard are parked and replayed only if you return to Typenull shortly after.
 - **iOS idle auto-release** — iOS shows the microphone indicator while the voice engine is ready. Choose how long the background voice engine stays ready after you leave Typenull or finish a keyboard dictation: `Disabled`, `5 min` (default), `30 min`, `4 hours`, `8 hours`, or `Forever`. When the window elapses, the mic is fully released and the indicator disappears; the next keyboard dictation re-arms automatically.
 - **Android lifecycle release** — Leaving the app immediately releases any in-app recording, driven by the native Activity lifecycle.
-- **Keyboard history sync** — Every keyboard dictation (completed or failed) is queued in a crash-safe local outbox and merged into the main app's History, Insights, Personalization, and cost savings the next time you open it — deduplicated and never lost.
+- **Keyboard history sync** — Every keyboard dictation (completed or failed) is queued in a crash-safe local outbox and merged into the main app's History, Insights, and Personalization the next time you open it — deduplicated and never lost.
 
 ---
 
@@ -117,16 +120,38 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 - **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails during dictation, the transcript is inserted with a warning; if Translate or Ask fails, your text is left untouched.
 - **Personal Dictionary & Contextual Association** — Your terms, names, and spelling overrides guide both recognition and polishing, then are enforced on the final text on every platform (`type null` → Typenull, `deep-seek` → DeepSeek), leaving links, emails, and code unchanged. New terms are learned only after they appear in more than one dictation. Recent dictation context also helps repair homophones.
 - **Context Personalization** — Tailor tone instructions per workflow: Messaging, Email, Dev tools, AI assistants, Social platforms, and more.
-- **Zero Cloud Server & Local-Only History** — No intermediary server ever touches your audio, transcripts, or API keys, and mobile typing never leaves the device. Configurable retention policies (`24h`, `7d`, `30d`, `Forever`) and JSON export stay strictly on your device.
+- **Private by Default** — With your own API keys, no Typenull server ever touches your audio, transcripts, or keys, and mobile typing never leaves the device. Choose how long history is kept (`24h`, `7d`, `30d`, `Forever`); expired entries are deleted together with their recordings. JSON export is built in.
 - **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile. On phones, a floating navigation bar and a dedicated **Settings** tab make every option easy to reach and leave.
-- **Insights & Live Savings Dashboard** — Track words dictated, time saved, average WPM, 28-week activity heatmap, daily streaks, personalization radar, and real-time BYOK cost savings.
+- **Insights & Live Savings Dashboard** — Track words dictated, time saved, average WPM, 28-week activity heatmap, daily streaks, personalization radar, and real-time cost savings while you use your own keys. Signed in, insights cover all your devices.
 - **Custom Endpoints & Local AI** — Configure any OpenAI-compatible Base URL for Ollama, LM Studio, vLLM, Faster-Whisper, OpenRouter, or SiliconFlow.
+
+---
+
+## Optional Account, Sync & Plans
+
+Typenull works without an account. Sign in only if you want hosted AI or sync.
+
+| | Your own API keys (default) | Signed in |
+| --- | --- | --- |
+| **AI processing** | Your device connects directly to the providers you choose | The Typenull server passes audio and text to its AI providers and does not store them |
+| **Setup** | Add your API keys, or run local models | Sign in with an email code; no password or API keys |
+| **Cost** | Pay your providers directly; no word cap | Free plan with a small monthly word allowance, or Pro / Max with higher limits |
+| **History & dictionary** | Only on your device | On your device; Pro and Max can sync them between devices |
+
+- **Your keys stay yours** — While you are signed in, your own API keys pause. They never leave the device and return when you sign out.
+- **Separate data** — Account data and local data are kept apart, and local data is never uploaded to your account. To take your words along, export the dictionary, sign in, then import it.
+- **Sync is off until you turn it on** — History and dictionary each have their own switch. Synced texts are encrypted on the server with a key the server holds, so this is not end-to-end encryption. Recordings are never stored, and you can delete the cloud copy or your account at any time.
+- **Plans** — Compare Free, Pro, and Max and see current prices and limits at [typenull.app/pricing](https://typenull.app/pricing). Pay monthly or yearly by card or crypto, with coupon codes supported. One subscription works on all platforms.
+- **Invite friends** — Share your 6-character invite code. While the reward program is open, you earn a share of your friends' payments and can withdraw it as USDC on Solana after review.
+- **Account console** — Manage usage, billing, invitations, and sync at [typenull.app/admin](https://typenull.app/admin).
+
+See the [Privacy Policy](https://typenull.app/privacy) for what is processed and by whom.
 
 ---
 
 ## Supported AI Providers
 
-Never get locked into a single vendor's model. Mix and match any STT and LLM provider, or run 100% locally.
+Never get locked into a single vendor's model. With your own keys, mix and match any STT and LLM provider, or run 100% locally.
 
 ### Recommended Combinations
 
@@ -153,7 +178,7 @@ Never get locked into a single vendor's model. Mix and match any STT and LLM pro
 | Provider | Models / Backends | Notes |
 | --- | --- | --- |
 | **OpenAI (ChatGPT)** | `gpt-4o-mini`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4.1` | Fast & reliable prose polishing |
-| **Anthropic (Claude)** | `claude-haiku-4-5-20251001` | Natural, nuanced writing and editing. Enter this model ID manually: the Claude presets in v1.4.5 have been retired by Anthropic |
+| **Anthropic (Claude)** | `claude-haiku-5-5` (default), `claude-sonnet-5-6`, `claude-opus-5-6` | Natural, nuanced writing and editing; retired models migrate automatically |
 | **Google (Gemini)** | `gemini-3.5-flash-lite`, `gemini-3.8-flash` | Low-cost, high-speed multilingual editing |
 | **DeepSeek** | `deepseek-flash`, `deepseek-v4-pro` | Strong bilingual editing at low cost; the retired `deepseek-chat` / `deepseek-reasoner` migrate automatically |
 | **Custom OpenAI-Compatible** | Ollama (`qwen2.5`, `llama3.2`), OpenRouter, SiliconFlow (`DeepSeek-V3`), LM Studio, vLLM | Full Custom Base URL support for proxies & self-hosting |
@@ -166,16 +191,16 @@ Inspired by Typeless's effortless dictation experience — rebuilt from the grou
 
 | Dimension | Typenull | Typeless |
 | --- | --- | --- |
-| **Pricing & Usage Limits** | Free open-source app + pay-as-you-go BYOK (no word cap; save up to 99%) | Commercial subscription ($30/mo monthly or $12/mo annual; 4,000 words/wk free cap) |
-| **AI Model Control** | Mix & match OpenAI, Claude, Gemini, DeepSeek, Groq, Deepgram, or local models | Closed black-box cloud pipeline with no user model selection |
-| **Privacy & Data Residency** | Zero intermediary server; keys, history & audio stay strictly on your device | Audio and transcripts routed through vendor-managed cloud infrastructure |
-| **Local AI & Custom Base URL** | Full support for Ollama, LM Studio, Local Whisper, vLLM & custom proxies | Cloud-only; no custom endpoints or offline local model support |
-| **CJK–Latin Typography** | Deterministic Pangu spacing + URL/email/code block protection & smart lists | General AI polishing without deterministic CJK–Latin & code-safe formatting |
-| **Network Failure Recovery** | IndexedDB audio cache + auto backoff retry; Replay or Retry without re-recording | Failed transcriptions typically require re-recording from scratch |
-| **Platform Coverage** | macOS, Windows, Linux, iOS & Android system keyboards, and Web (PWA) from one Tauri v2 codebase | macOS, Windows, iOS & Android (no Linux desktop or instant Web app) |
-| **Source Code & Auditability** | 100% Open Source (MIT) — inspect every prompt, fork, and build yourself | Proprietary closed-source commercial software |
+| **Pricing & Usage Limits** | Free open-source app + pay-as-you-go BYOK (no word cap; typically over 90% less than $30/mo); optional hosted plans | Commercial subscription ($30/mo monthly or $12/mo annual; free plan with limited weekly words) |
+| **AI Model Control** | Mix & match OpenAI, Claude, Gemini, DeepSeek, Groq, Deepgram, or local models | Uses AI providers picked by Typeless, such as Microsoft and Google; no model choice documented |
+| **Privacy & Data Residency** | No server in between with your own keys; hosted AI and encrypted sync are optional | Audio is processed on Typeless cloud servers and then discarded; history stays on your device unless cloud sync is on |
+| **Local AI & Custom Base URL** | Full support for Ollama, LM Studio, Local Whisper, vLLM & custom proxies | Cloud transcription, internet connection required; no custom endpoints or local models documented |
+| **CJK–Latin Typography** | Deterministic Pangu spacing + URL/email/code block protection & smart lists | Supports switching languages mid-sentence; no published rules for CJK–Latin spacing or code |
+| **Network Failure Recovery** | IndexedDB audio cache + auto backoff retry; Replay or Retry without re-recording | Retry button runs a failed dictation again with the same audio |
+| **Platform Coverage** | macOS, Windows, Linux & Web, plus iOS & Android system keyboards for voice, Pinyin & English — one Tauri v2 codebase | macOS, Windows, Linux, iOS & Android; no web app listed |
+| **Source Code & Auditability** | 100% Open Source (MIT) — inspect every prompt, fork, and build yourself | Proprietary software; its terms prohibit reverse engineering |
 
-> *Typeless is a trademark of its respective owner. Comparison is based on publicly documented features and pricing.*
+> *Typeless is a trademark of its respective owner. Comparison is based on its public website, help pages and terms as of 2026-12-23.*
 
 ---
 
@@ -211,13 +236,15 @@ Get the latest build from [GitHub Releases](https://github.com/2040-hub/typenull
 
 > The macOS and Windows builds are not notarized or code-signed, so your system may show a security warning on first launch.
 
-### 2. Add your API keys
+### 2. Add your API keys, or sign in
 
-Open **Providers & API**, choose an STT and an LLM provider, and enter your API keys. Use **Test connection** to check the LLM. To try dictation without an STT key, select **Browser Web Speech**.
+**With your own keys:** open **Providers & API**, choose an STT and an LLM provider, and enter your API keys. Use **Test connection** to check the LLM. To try dictation without an STT key, select **Browser Web Speech**.
+
+**Without API keys:** open **Account** and sign in with an email code to use hosted AI.
 
 ### 3. Start speaking
 
-- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work.
+- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work. If `Fn` stops responding after an update, turn Typenull off and on in both lists.
 - **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. On iOS, also turn on **Allow Full Access** to use voice input. After updating Typenull, open the main app once to sync new settings and dictionary rules to the keyboard.
 
 ---
@@ -225,6 +252,8 @@ Open **Providers & API**, choose an STT and an LLM provider, and enter your API 
 ## Links & Community
 
 - **Official Website:** [typenull.app](https://typenull.app)
+- **User Guide:** [typenull.app/docs](https://typenull.app/docs)
+- **Pricing:** [typenull.app/pricing](https://typenull.app/pricing)
 - **Releases:** [GitHub Releases](https://github.com/2040-hub/typenull/releases)
 - **Issues & Feedback:** [GitHub Issues](https://github.com/2040-hub/typenull/issues)
 - **X (Twitter):** [@dbarobin](https://x.com/dbarobin)
