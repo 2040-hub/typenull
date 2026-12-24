@@ -11,7 +11,7 @@
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#全平台支持)
 [![Website](https://img.shields.io/badge/Website-typenull.app-black)](https://typenull.app/)
 
-![Typenull 产品截图](images/typenull-zh.png)
+![Typenull 产品截图](images/typenull-zh-v1.7.0.png)
 
 ---
 
