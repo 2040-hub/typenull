@@ -3,11 +3,11 @@
 > **Speak, Don't Type.**
 > **Typenull, the AI voice keyboard you actually control.**
 
-An open-source, privacy-first, cross-platform AI voice dictation & polishing app powered by your own API keys (BYOK). Mix and match OpenAI, Claude, Gemini, DeepSeek, Groq, or local Ollama — typically saving **over 90%** compared to a $30/month subscription. No account needed; an optional one adds hosted AI and sync.
+A privacy-first, cross-platform AI voice dictation & polishing app powered by your own API keys (BYOK), with an [open-source basic engine](engine/). Mix and match OpenAI, Claude, Gemini, DeepSeek, Groq, or local Ollama — typically saving **over 90%** compared to a $30/month subscription. No account needed; an optional one adds hosted AI and sync.
 
 [English](README.md) | [简体中文](README_cn.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Basic engine: MIT](https://img.shields.io/badge/Basic_engine-MIT-blue.svg)](engine/)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#cross-platform-support)
 [![Website](https://img.shields.io/badge/Website-typenull.app-black)](https://typenull.app/)
 
@@ -17,7 +17,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 
 ## At a Glance
 
-- **Typically Over 90% Cheaper (BYOK)** — Free open-source app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
+- **Typically Over 90% Cheaper (BYOK)** — Free app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
 - **No Server in Between with Your Own Keys** — Audio and text go straight from your device to the AI providers you choose. History and dictionary stay on your device.
 - **Optional Account** — Prefer no setup? Sign in without a password to use hosted AI without API keys, and sync history and dictionary between devices on a paid plan.
 - **6 Platforms, Single Codebase** — Built with React, TypeScript, Tailwind CSS, and Tauri v2 for macOS, Windows, Linux, iOS, Android, and Web (PWA).
@@ -26,7 +26,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 - **Transcribe First, Polish Second** — A speech model writes down what you said, then an LLM edits it lightly, keeping your wording, numbers, and negations.
 - **Edit or Ask by Voice** — Select text and say what to change, or ask a question about it. On mobile, this also works with text you copied from a message or web page.
 - **10+ AI Integrations** — Pair any STT engine with any LLM, or run 100% offline with Ollama and Local Whisper.
-- **100% Open Source (MIT)** — Inspect every prompt, fork, and build yourself.
+- **Open-Source Basic Engine (MIT)** — See how each AI provider is called in [`engine/`](engine/), or use the code in your own project. The apps and their tuned prompts are not open source.
 
 ---
 
@@ -194,14 +194,14 @@ Inspired by Typeless's effortless dictation experience — rebuilt from the grou
 
 | Dimension | Typenull | Typeless |
 | --- | --- | --- |
-| **Pricing & Usage Limits** | Free open-source app + pay-as-you-go BYOK (no word cap; typically over 90% less than $30/mo); optional hosted plans | Commercial subscription ($30/mo monthly or $12/mo annual; free plan with limited weekly words) |
+| **Pricing & Usage Limits** | Free app + pay-as-you-go BYOK (no word cap; typically over 90% less than $30/mo); optional hosted plans | Commercial subscription ($30/mo monthly or $12/mo annual; free plan with limited weekly words) |
 | **AI Model Control** | Mix & match OpenAI, Claude, Gemini, DeepSeek, Groq, Deepgram, or local models | Uses AI providers picked by Typeless, such as Microsoft and Google; no model choice documented |
 | **Privacy & Data Residency** | No server in between with your own keys; hosted AI and encrypted sync are optional | Audio is processed on Typeless cloud servers and then discarded; history stays on your device unless cloud sync is on |
 | **Local AI & Custom Base URL** | Full support for Ollama, LM Studio, Local Whisper, vLLM & custom proxies | Cloud transcription, internet connection required; no custom endpoints or local models documented |
 | **CJK–Latin Typography** | Deterministic Pangu spacing + URL/email/code block protection & smart lists | Supports switching languages mid-sentence; no published rules for CJK–Latin spacing or code |
 | **Network Failure Recovery** | IndexedDB audio cache + auto backoff retry; Replay or Retry without re-recording | Retry button runs a failed dictation again with the same audio |
 | **Platform Coverage** | macOS, Windows, Linux & Web, plus iOS & Android system keyboards for voice, Pinyin & English — one Tauri v2 codebase | macOS, Windows, Linux, iOS & Android; no web app listed |
-| **Source Code & Auditability** | 100% Open Source (MIT) — inspect every prompt, fork, and build yourself | Proprietary software; its terms prohibit reverse engineering |
+| **Open Source** | [Basic AI engine](engine/) is open source (MIT): inspect or reuse the AI requests. The apps and their tuned prompts are not open source | Proprietary software; its terms prohibit reverse engineering |
 
 > *Typeless is a trademark of its respective owner. Comparison is based on its public website, help pages and terms as of 2026-12-23.*
 
@@ -252,6 +252,14 @@ Get the latest version from the [download page](https://typenull.app/downloads) 
 
 ---
 
+## Open-Source Basic Engine
+
+[`engine/`](engine/) contains the TypeScript code that turns speech into clean text with your own API keys: the requests to each AI provider, retries and fallbacks, simple prompts and basic Chinese–English spacing. It comes with tests and a command-line example. See the [engine README](engine/README.md).
+
+The tuned prompts and formatting rules of the apps, the apps themselves, the mobile keyboards and the hosted service are not part of it.
+
+---
+
 ## Links & Community
 
 - **Official Website:** [typenull.app](https://typenull.app)
@@ -268,6 +276,6 @@ Get the latest version from the [download page](https://typenull.app/downloads) 
 
 ## License
 
-Open source under the [MIT License](LICENSE).
+The code in this repository, which is the basic engine in [`engine/`](engine/), is open source under the [MIT License](LICENSE). The Typenull apps are free to use with your own API keys, but their source code is not public.
 
 The keyboard dictionaries are built from AOSP PinyinIME and LatinIME (Apache 2.0), [jieba](https://github.com/fxsjy/jieba), [phrase-pinyin-data](https://github.com/mozillazg/phrase-pinyin-data), [pinyin-data](https://github.com/mozillazg/pinyin-data), and [LCCC](https://github.com/thu-coai/CDial-GPT) (MIT), and [Tatoeba](https://tatoeba.org) sentences (CC BY 2.0 FR). Only words and word statistics are included, never the source sentences.

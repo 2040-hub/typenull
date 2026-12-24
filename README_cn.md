@@ -1,13 +1,13 @@
 # Typenull
 
 > **动口不动手。**
-> **Typenull，真正由你掌控的开源 AI 语音输入法。**
+> **Typenull，真正由你掌控的 AI 语音输入法。**
 
-开源、隐私优先、跨平台的 AI 语音输入与润色应用。自带 API Key（BYOK），自由组合 OpenAI、Claude、Gemini、DeepSeek、Groq 或本地 Ollama，相比每月 $30 的商业订阅通常可节省 **90% 以上**。无需账号即可使用；也可以选择登录账号，使用托管 AI 与云同步。
+隐私优先、跨平台的 AI 语音输入与润色应用，[基础版引擎开源](engine/README_cn.md)。自带 API Key（BYOK），自由组合 OpenAI、Claude、Gemini、DeepSeek、Groq 或本地 Ollama，相比每月 $30 的商业订阅通常可节省 **90% 以上**。无需账号即可使用；也可以选择登录账号，使用托管 AI 与云同步。
 
 [English](README.md) | [简体中文](README_cn.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![基础版引擎：MIT](https://img.shields.io/badge/Basic_engine-MIT-blue.svg)](engine/README_cn.md)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iOS%20%7C%20Android%20%7C%20Web-brightgreen)](#全平台支持)
 [![Website](https://img.shields.io/badge/Website-typenull.app-black)](https://typenull.app/)
 
@@ -17,7 +17,7 @@
 
 ## 核心亮点
 
-- **BYOK 按量计费，通常省 90% 以上** — 开源免费应用，自带 API Key 无字数上限，对比 $30/月的商业语音输入法订阅大幅降低成本。
+- **BYOK 按量计费，通常省 90% 以上** — 应用免费，自带 API Key 无字数上限，对比 $30/月的商业语音输入法订阅大幅降低成本。
 - **自带 Key，无中转服务器** — 音频和文本从设备直接发送至你选择的 AI 服务，历史记录与词典仅保存在本机。
 - **可选账号** — 不想配置？免密码登录即可使用托管 AI，无需 API Key；付费方案还可在设备间同步历史记录与词典。
 - **单一代码库覆盖 6 大平台** — 基于 React + TypeScript + Tailwind CSS + Tauri v2 构建，全面覆盖 macOS、Windows、Linux、iOS、Android 与 Web（PWA）。
@@ -26,7 +26,7 @@
 - **先转写，后润色** — 语音模型先写下你说的内容，再由 LLM 轻度编辑，保留原有的用词、数字和否定表达。
 - **动口改文字、问问题** — 选中文字后说出修改要求，或针对它提问。在手机上，从消息或网页中复制的文字同样适用。
 - **10+ 主流 AI 引擎自由组合** — 任意搭配 STT 与 LLM，或通过 Ollama 与本地 Whisper 全程离线运行。
-- **100% MIT 开源可审计** — 提示词与网络请求完全透明，可自由审查、二次开发与自行构建。
+- **基础版引擎开源（MIT）** — 对各家 AI 服务的请求代码都在 [`engine/`](engine/README_cn.md)，可以查看，也可以用在自己的项目里。App 及其调优后的提示词不开源。
 
 ---
 
@@ -194,14 +194,14 @@
 
 | 对比维度 | Typenull | Typeless |
 | --- | --- | --- |
-| **定价与字数限制** | 开源免费 + 自带 Key 按量付费（无字数上限，通常比 $30/月省 90% 以上）；另有可选的托管方案 | 商业订阅制（月付 $30/月，年付 $12/月；免费版每周字数有限） |
+| **定价与字数限制** | App 免费 + 自带 Key 按量付费（无字数上限，通常比 $30/月省 90% 以上）；另有可选的托管方案 | 商业订阅制（月付 $30/月，年付 $12/月；免费版每周字数有限） |
 | **AI 模型控制权** | 自由组合 OpenAI、Claude、Gemini、DeepSeek、Groq、Deepgram 或本地模型 | 由 Typeless 选定 AI 服务商（如 Microsoft、Google），公开文档未提供自选模型 |
 | **隐私与数据驻留** | 使用自己的 Key 时无中转服务器；托管 AI 与加密同步为可选 | 音频在 Typeless 云端处理后即删除；历史记录存于本机，可选云同步 |
 | **本地模型与自定义接口** | 原生支持 Ollama、LM Studio、本地 Whisper、vLLM 及自定义 Base URL | 云端转写，需要联网；公开文档未提及自定义接口或本地模型 |
 | **中英混排与代码排版** | 确定性盘古中英/数字空格 + 保护 URL/邮箱/代码块 + 智能分段列表 | 支持句中切换语言；未公开中英空格与代码的排版规则 |
 | **弱网与失败恢复** | 本地 IndexedDB 音频缓存 + 指数退避重试，失败可回放或一键重试 | 提供“重试”按钮，可用同一段录音重新识别 |
 | **多平台支持** | 单一 Tauri v2 代码库覆盖 macOS、Windows、Linux 与 Web，并提供支持语音、拼音、英文的 iOS / Android 系统键盘 | 支持 macOS、Windows、Linux、iOS、Android；下载页未列出 Web 版 |
-| **开源与可审计性** | 100% MIT 开源，提示词与网络请求完全透明，可自由二次开发 | 专有软件，服务条款禁止逆向工程 |
+| **开源情况** | [基础版 AI 引擎](engine/README_cn.md)以 MIT 协议开源，可查看并复用 AI 请求代码；App 及其调优后的提示词不开源 | 专有软件，服务条款禁止逆向工程 |
 
 > *Typeless 为其各自所有者的商标。以上对比基于其官网、帮助文档和服务条款，核实日期：2026-12-23。*
 
@@ -252,6 +252,14 @@
 
 ---
 
+## 开源的基础版引擎
+
+[`engine/`](engine/README_cn.md) 是用你自己的 API Key 把语音变成通顺文字的 TypeScript 代码：对各家 AI 服务的请求、重试与回退、简单的提示词，以及基础的中英文空格处理。附带测试和命令行示例，详见[引擎说明](engine/README_cn.md)。
+
+其中不包含 App 调优后的提示词和排版规则、App 本身、手机键盘和托管服务。
+
+---
+
 ## 相关链接与社区
 
 - **官方网站：** [typenull.app/zh](https://typenull.app/zh)
@@ -268,6 +276,6 @@
 
 ## 开源协议
 
-基于 [MIT License](LICENSE) 开源。
+本仓库中的代码，即 [`engine/`](engine/README_cn.md) 基础版引擎，基于 [MIT License](LICENSE) 开源。Typenull App 可使用自己的 API Key 免费使用，但源代码不公开。
 
 键盘词库由 AOSP PinyinIME 与 LatinIME（Apache 2.0）、[jieba](https://github.com/fxsjy/jieba)、[phrase-pinyin-data](https://github.com/mozillazg/phrase-pinyin-data)、[pinyin-data](https://github.com/mozillazg/pinyin-data)、[LCCC](https://github.com/thu-coai/CDial-GPT)（MIT）以及 [Tatoeba](https://tatoeba.org) 例句（CC BY 2.0 FR）生成，仅包含词语及其统计数据，不含原始语句。
