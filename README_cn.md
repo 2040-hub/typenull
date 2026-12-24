@@ -19,7 +19,7 @@
 
 - **BYOK 按量计费，通常省 90% 以上** — 开源免费应用，自带 API Key 无字数上限，对比 $30/月的商业语音输入法订阅大幅降低成本。
 - **自带 Key，无中转服务器** — 音频和文本从设备直接发送至你选择的 AI 服务，历史记录与词典仅保存在本机。
-- **可选账号** — 不想配置？用邮箱验证码登录即可使用托管 AI，无需 API Key；付费方案还可在设备间同步历史记录与词典。
+- **可选账号** — 不想配置？免密码登录即可使用托管 AI，无需 API Key；付费方案还可在设备间同步历史记录与词典。
 - **单一代码库覆盖 6 大平台** — 基于 React + TypeScript + Tailwind CSS + Tauri v2 构建，全面覆盖 macOS、Windows、Linux、iOS、Android 与 Web（PWA）。
 - **全局快捷键与手机系统键盘** — macOS 原生 `Fn` 热键，Windows / Linux 贴合系统习惯的快捷键，iOS 与 Android 系统键盘可在任意 App 中使用。
 - **语音、拼音、英文合一的手机键盘** — 说话或打字都无需切换键盘，打字与联想完全离线，并会用上你的个人词典。
@@ -80,7 +80,7 @@
 
 在 macOS 上，即使 Typenull 被其他窗口盖住、关闭到菜单栏、最小化或隐藏，热键依然有效，且不会抢走当前应用的焦点。在所有桌面平台上，录音条都会显示在你正在使用的屏幕上。
 
-桌面端均支持关闭到托盘与开机自启（macOS LaunchAgent、Windows 注册表 `Run`、Linux XDG 自启）。
+桌面端均支持关闭到托盘与开机自启。开机时 Typenull 会静默启动：不弹出窗口，仅显示菜单栏或托盘图标，快捷键立即可用。
 
 ### iOS 与 Android 系统键盘
 
@@ -88,7 +88,7 @@
 
 #### 打字：拼音与英文
 
-- **拼音** — 输入的字母带下划线直接显示在输入框里，按键上方整行留给候选词。支持整句输入与首字母简拼（`nh` → 你好），用 `'` 分隔音节（`xi'an`），用 `v` 输入 ü。可展开查看更多候选词，并在本机学习你选过的词。
+- **拼音** — 输入的字母带下划线直接显示在输入框里，按键上方整行留给候选词。支持整句输入与首字母简拼（`nh` → 你好），用 `'` 分隔音节（`xi'an`），用 `v` 输入 ü。可展开查看更多候选词。刚滑动完候选栏或打字较快时，点一次也能选中候选词，并会在本机学习你选过的词。
 - **英文** — 自动首字母大写，双击 Shift 锁定大写，连按两次空格输入句号。不会自动改动你输入的单词。
 - **打字时使用个人词典** — 优先给出个人词典中的词，写在整句里也可以：`wenbin` → 温斌、`typen` → Typenull、`gpt` → GPT-5。最多使用 1,000 个词，手动添加的优先。
 - **联想词** — 英文提供单词补全、拼写建议（`teh` → the、`dont` → don't）和下一个词；拼音提供常接在刚输入文字后面的词（测试 → 结果）。
@@ -120,8 +120,9 @@
 - **高健壮性录音与重试管线** — 内置最短时长保护、RMS 静音检测、24 MB 体积保护、429/5xx 指数退避重试与本地 IndexedDB 音频缓存，失败后可直接回放或一键重试，无需重新录音。语音输入时如果 AI 润色失败，会填入识别原文并给出提示；翻译或问答失败时，不会改动你的文字。
 - **个人专属词典与上下文联想** — 术语、人名与替换映射会同时用于识别和润色，并在所有平台上对最终文本强制生效（`type null` → Typenull、`deep-seek` → DeepSeek），链接、邮箱与代码保持不变。新词只有在多次听写中出现后才会自动收录。近期听写上下文也会帮助修复同音词。
 - **分场景语气个性化** — 为即时通讯、邮件、开发工具、AI 助手、社交平台等不同场景分别定制语气与排版指令。
-- **默认保护隐私** — 使用自己的 API Key 时，音频、转写文本和 Key 都不经过 Typenull 服务器，手机键盘的打字内容也不会离开本机。历史记录可选择保留 `24 小时` / `7 天` / `30 天` / `永久`，到期后连同录音一起删除，并支持 JSON 导出。
-- **中英双语与自适应主题** — 完整支持简体中文 / English 界面切换，以及跟随系统 / 浅色 / 深色模式，桌面与移动端均清晰易用。手机端采用悬浮底部导航栏与独立的**设置**标签页，每个选项都容易找到，也容易返回。
+- **默认保护隐私** — 使用自己的 API Key 时，音频、转写文本和 Key 都不经过 Typenull 服务器，手机键盘的打字内容也不会离开本机。历史记录可选择保留 `24 小时` / `7 天` / `30 天` / `永久`，到期后连同录音一起删除。清空历史记录，或缩短保留时间会删掉记录时，会先请你确认。
+- **随时导出** — 历史记录与词典在桌面端和 Web 版保存到「下载」文件夹，在 iOS 上通过分享面板导出，在 Android 上保存到你选择的位置。
+- **中英双语与统一外观** — 完整支持简体中文 / English 界面切换，以及跟随系统 / 浅色 / 深色模式，主题同时应用到窗口边框、菜单和状态栏。菜单与对话框在各平台上操作一致，动画遵循系统的「减弱动态效果」设置。手机端采用悬浮底部导航栏与独立的**设置**标签页，每个选项都容易找到，也容易返回。
 - **数据洞察与实时省钱看板** — 直观统计累计口述字数、节省时间、平均语速（WPM）、28 周活跃热力图、连续天数、个性化雷达图，以及使用自己的 Key 时的实时成本节省。登录后，数据洞察涵盖你的所有设备。
 - **自定义接口与本地私有模型** — 完整支持自定义 Base URL，轻松对接 Ollama、LM Studio、vLLM、Faster-Whisper、OpenRouter 或 SiliconFlow。
 
@@ -134,18 +135,20 @@
 | | 使用自己的 API Key（默认） | 登录账号 |
 | --- | --- | --- |
 | **AI 处理** | 设备直连你选择的服务商 | 音频和文本经 Typenull 服务器转发给其 AI 服务商，不做保存 |
-| **配置** | 填入 API Key，或运行本地模型 | 邮箱验证码登录，无需密码和 API Key |
+| **配置** | 填入 API Key，或运行本地模型 | 使用邮箱验证码登录，官网还支持 Google 或 GitHub；无需密码和 API Key |
 | **费用** | 直接向服务商付费，无字数上限 | 免费版每月含少量字数，Pro / Max 额度更高 |
 | **历史记录与词典** | 仅保存在本机 | 保存在本机，Pro 与 Max 可在设备间同步 |
 
+- **同一邮箱，同一账号** — 在[官网](https://typenull.app/zh/signin)可使用 Google、GitHub 或邮箱验证码登录，App 内使用邮箱验证码。同一邮箱始终对应同一个账号。
 - **Key 始终属于你** — 登录期间会暂停使用你自己的 API Key。Key 不会离开本机，退出登录后恢复使用。
 - **数据相互独立** — 账号数据与本地数据分开保存，本地数据不会上传到账号。如需把词条带到账号，请先导出词典，登录后再导入。
-- **同步默认关闭** — 历史记录和词典可分别开关。同步的文本在服务器上加密存储，密钥由服务器持有，因此不是端到端加密。录音从不保存，你可以随时删除云端数据或整个账号。
-- **方案** — 免费版、Pro 与 Max 的对比、最新价格和额度见 [typenull.app/pricing](https://typenull.app/pricing)。支持月付和年付，可用银行卡或加密货币付款，也可使用优惠码。一份订阅全平台通用。
+- **同步默认关闭** — 历史记录和词典可分别开关，开关位于各自的页面和账号设置中。同步的文本在服务器上加密存储，密钥由服务器持有，因此不是端到端加密。录音从不保存。云端保留最新的 10,000 条历史记录和 5,000 个词条，更早的仍保存在你的设备上。
+- **随时删除** — 你可以随时删除云端数据或整个账号。删除账号后，邮箱的加密哈希会连同最后的用量和优惠码记录保留 12 个月，用于防止滥用；付款记录也会保留，但不再与账号关联。
+- **方案** — 免费版、Pro 与 Max 的对比、最新价格和额度见 [typenull.app/zh/pricing](https://typenull.app/zh/pricing)。支持月付和年付，可用银行卡或加密货币付款，也可使用优惠码。一份订阅全平台通用。
 - **邀请好友** — 分享你的 6 位邀请码。返佣活动开放期间，好友付款后你可获得一定比例的返佣，审核通过后以 Solana 链上的 USDC 提现。
-- **用户后台** — 在 [typenull.app/admin](https://typenull.app/admin) 管理用量、账单、邀请与同步。
+- **用户后台** — 在 [typenull.app/admin](https://typenull.app/admin) 管理用量、账单、邀请与同步，并查看今天、近 7 天或近 30 天的数据洞察。
 
-数据如何处理、由谁处理，详见[隐私政策](https://typenull.app/privacy)。
+数据如何处理、由谁处理，详见[隐私政策](https://typenull.app/zh/privacy)。
 
 ---
 
@@ -223,15 +226,15 @@
 
 ### 1. 下载安装
 
-前往 [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest) 下载最新版本：
+前往[下载页](https://typenull.app/zh/downloads)或 [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest) 下载最新版本。iOS 版本仅在 GitHub Releases 提供。
 
 | 平台 | 文件 |
 | --- | --- |
-| **macOS**（Apple 芯片） | `Typenull_<version>_macos_arm64.dmg` |
-| **macOS**（Intel） | `Typenull_<version>_macos_x64.dmg` |
+| **macOS 12+**（Apple 芯片） | `Typenull_<version>_macos_arm64.dmg` |
+| **macOS 12+**（Intel） | `Typenull_<version>_macos_x64.dmg` |
 | **Windows**（x64） | `Typenull_<version>_x64-setup.exe` |
 | **Linux**（x64） | `Typenull_<version>_amd64.AppImage` 或 `Typenull_<version>_amd64.deb` |
-| **Android**（arm64） | `Typenull_<version>_android_arm64.apk` |
+| **Android 7.0+**（arm64） | `Typenull_<version>_android_arm64.apk` |
 | **iOS**（arm64） | `Typenull_<version>_ios_arm64_unsigned.ipa`（未签名，需自行侧载） |
 
 > macOS 与 Windows 安装包未经公证或代码签名，首次启动时系统可能会显示安全提示。
@@ -240,20 +243,21 @@
 
 **使用自己的 Key：** 打开 **AI 接口配置**，选择 STT 与 LLM 服务商并填入 API Key，可点击**测试连接**检查 LLM 是否可用。如果暂时没有 STT 的 API Key，可选择**浏览器 Web Speech** 体验语音输入。
 
-**不使用 API Key：** 打开**账号**，用邮箱验证码登录，即可使用托管 AI。
+**不使用 API Key：** 打开**账号**，用邮箱验证码登录，即可使用托管 AI。登录后，首页的 Typenull 名称旁会显示你当前的方案。
 
 ### 3. 开始使用
 
-- **桌面端：** 在任意 App 中按下对应平台的[全局快捷键](#桌面端全局快捷键)。在 macOS 上，请在**隐私与安全性**中为 Typenull 开启**辅助功能**权限；如果系统提示，还需开启**输入监控**，否则 `Fn` 快捷键可能无法使用。如果更新后 `Fn` 没有反应，请在这两项中将 Typenull 关闭后重新打开。
+- **桌面端：** 在任意 App 中按下对应平台的[全局快捷键](#桌面端全局快捷键)。在 macOS 上，请在**隐私与安全性**中为 Typenull 开启**辅助功能**权限；如果系统提示，还需开启**输入监控**，否则 `Fn` 快捷键可能无法使用。如果更新后 `Fn` 没有反应，请在这两项中将 Typenull 关闭后重新打开。如果你在 1.6.3 或更早版本中开启过开机自启，更新后请手动打开一次 Typenull，之后即可静默启动。
 - **iOS / Android：** 在系统设置中启用 **Typenull** 键盘，然后在任意 App 中切换使用。在 iOS 上，还需开启**允许完全访问**才能使用语音输入。更新 Typenull 后，请先打开一次主应用，将新配置与词典规则同步到键盘。
 
 ---
 
 ## 相关链接与社区
 
-- **官方网站：** [typenull.app](https://typenull.app)
-- **使用指南：** [typenull.app/docs](https://typenull.app/docs)
-- **方案与价格：** [typenull.app/pricing](https://typenull.app/pricing)
+- **官方网站：** [typenull.app/zh](https://typenull.app/zh)
+- **下载：** [typenull.app/zh/downloads](https://typenull.app/zh/downloads)
+- **使用指南：** [typenull.app/zh/docs](https://typenull.app/zh/docs)
+- **方案与价格：** [typenull.app/zh/pricing](https://typenull.app/zh/pricing)
 - **发行版本：** [GitHub Releases](https://github.com/2040-hub/typenull/releases)
 - **问题与反馈：** [GitHub Issues](https://github.com/2040-hub/typenull/issues)
 - **X (Twitter)：** [@dbarobin](https://x.com/dbarobin)

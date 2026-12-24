@@ -19,7 +19,7 @@ An open-source, privacy-first, cross-platform AI voice dictation & polishing app
 
 - **Typically Over 90% Cheaper (BYOK)** — Free open-source app with pay-as-you-go API keys and no word cap, compared to $30/mo commercial voice subscriptions.
 - **No Server in Between with Your Own Keys** — Audio and text go straight from your device to the AI providers you choose. History and dictionary stay on your device.
-- **Optional Account** — Prefer no setup? Sign in with an email code to use hosted AI without API keys, and sync history and dictionary between devices on a paid plan.
+- **Optional Account** — Prefer no setup? Sign in without a password to use hosted AI without API keys, and sync history and dictionary between devices on a paid plan.
 - **6 Platforms, Single Codebase** — Built with React, TypeScript, Tailwind CSS, and Tauri v2 for macOS, Windows, Linux, iOS, Android, and Web (PWA).
 - **Global Hotkeys & Mobile Keyboards** — Native `Fn` hotkeys on macOS, platform-native shortcuts on Windows / Linux, and system keyboards on iOS & Android that work inside any app.
 - **Voice, Pinyin & English in One Mobile Keyboard** — Speak or type without switching keyboards. Typing and word suggestions run fully offline and use your personal dictionary.
@@ -80,7 +80,7 @@ One unified, Typeless-style experience across the desktop Floating HUD, the main
 
 On macOS, hotkeys keep working while Typenull is covered by another window, closed to the menu bar, minimized, or hidden, and the app you are typing in keeps the focus. On every desktop platform, the recording capsule appears on the screen you are working on.
 
-All desktop apps support close-to-tray and launch at login (LaunchAgent on macOS, Registry `Run` on Windows, XDG autostart on Linux).
+All desktop apps support close-to-tray and launch at login. At login, Typenull starts silently: no window opens, only the menu bar or tray icon appears, and the shortcuts work right away.
 
 ### iOS & Android System Keyboards
 
@@ -88,7 +88,7 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 
 #### Typing: Pinyin & English
 
-- **Pinyin** — The letters you type appear underlined in the text field, leaving the whole bar above the keys for candidates. Type whole sentences or just initials (`nh` → 你好), separate syllables with `'` (`xi'an`), and type `v` for ü. Expand the candidate row to see more words; the keyboard learns your picks on the device.
+- **Pinyin** — The letters you type appear underlined in the text field, leaving the whole bar above the keys for candidates. Type whole sentences or just initials (`nh` → 你好), separate syllables with `'` (`xi'an`), and type `v` for ü. Expand the candidate row to see more words. One tap picks a candidate, even right after a swipe or while typing fast, and the keyboard learns your picks on the device.
 - **English** — Automatic capitals, caps lock (double-tap Shift), and double-space for a period. Your words are never changed automatically.
 - **Your dictionary while typing** — Words from your personal dictionary are offered first, also inside a sentence: `wenbin` → 温斌, `typen` → Typenull, `gpt` → GPT-5. Up to 1,000 words are used, manually added ones first.
 - **Word suggestions** — English offers completions, spelling fixes (`teh` → the, `dont` → don't), and the next word. Pinyin suggests words that often follow what you just entered (测试 → 结果).
@@ -120,8 +120,9 @@ Use the switch at the top right of the keyboard to move between **Voice**, **拼
 - **Replay & Retry Pipeline** — Minimum-duration guard, RMS silence detection, 24 MB guard, exponential backoff on 429/5xx, and a local IndexedDB audio cache, so you can replay or retry a failed run without re-recording. If AI polishing fails during dictation, the transcript is inserted with a warning; if Translate or Ask fails, your text is left untouched.
 - **Personal Dictionary & Contextual Association** — Your terms, names, and spelling overrides guide both recognition and polishing, then are enforced on the final text on every platform (`type null` → Typenull, `deep-seek` → DeepSeek), leaving links, emails, and code unchanged. New terms are learned only after they appear in more than one dictation. Recent dictation context also helps repair homophones.
 - **Context Personalization** — Tailor tone instructions per workflow: Messaging, Email, Dev tools, AI assistants, Social platforms, and more.
-- **Private by Default** — With your own API keys, no Typenull server ever touches your audio, transcripts, or keys, and mobile typing never leaves the device. Choose how long history is kept (`24h`, `7d`, `30d`, `Forever`); expired entries are deleted together with their recordings. JSON export is built in.
-- **Bilingual & Adaptive UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes across desktop and mobile. On phones, a floating navigation bar and a dedicated **Settings** tab make every option easy to reach and leave.
+- **Private by Default** — With your own API keys, no Typenull server ever touches your audio, transcripts, or keys, and mobile typing never leaves the device. Choose how long history is kept (`24h`, `7d`, `30d`, `Forever`); expired entries are deleted together with their recordings. Clearing the history, or shortening the retention so that entries would be lost, asks first.
+- **Export Anytime** — Save your history and dictionary to the Downloads folder on desktop and web, through the share sheet on iOS, or to a place you pick on Android.
+- **Bilingual & Consistent UI** — Full English / Simplified Chinese interface with System, Light, and Dark themes that also apply to window frames, menus, and the status bar. Menus and dialogs work the same on every platform, and animations respect your system's "reduce motion" setting. On phones, a floating navigation bar and a dedicated **Settings** tab make every option easy to reach and leave.
 - **Insights & Live Savings Dashboard** — Track words dictated, time saved, average WPM, 28-week activity heatmap, daily streaks, personalization radar, and real-time cost savings while you use your own keys. Signed in, insights cover all your devices.
 - **Custom Endpoints & Local AI** — Configure any OpenAI-compatible Base URL for Ollama, LM Studio, vLLM, Faster-Whisper, OpenRouter, or SiliconFlow.
 
@@ -134,16 +135,18 @@ Typenull works without an account. Sign in only if you want hosted AI or sync.
 | | Your own API keys (default) | Signed in |
 | --- | --- | --- |
 | **AI processing** | Your device connects directly to the providers you choose | The Typenull server passes audio and text to its AI providers and does not store them |
-| **Setup** | Add your API keys, or run local models | Sign in with an email code; no password or API keys |
+| **Setup** | Add your API keys, or run local models | Sign in with an email code, or with Google or GitHub on the website; no password or API keys |
 | **Cost** | Pay your providers directly; no word cap | Free plan with a small monthly word allowance, or Pro / Max with higher limits |
 | **History & dictionary** | Only on your device | On your device; Pro and Max can sync them between devices |
 
+- **One account per email address** — On the [website](https://typenull.app/signin), sign in with Google, GitHub, or an email code; the apps use the email code. The same email address always opens the same account.
 - **Your keys stay yours** — While you are signed in, your own API keys pause. They never leave the device and return when you sign out.
 - **Separate data** — Account data and local data are kept apart, and local data is never uploaded to your account. To take your words along, export the dictionary, sign in, then import it.
-- **Sync is off until you turn it on** — History and dictionary each have their own switch. Synced texts are encrypted on the server with a key the server holds, so this is not end-to-end encryption. Recordings are never stored, and you can delete the cloud copy or your account at any time.
+- **Sync is off until you turn it on** — History and dictionary each have their own switch, on their own pages and in the account settings. Synced texts are encrypted on the server with a key the server holds, so this is not end-to-end encryption. Recordings are never stored. The cloud keeps the newest 10,000 history entries and 5,000 words; older ones stay on your devices.
+- **Delete at any time** — Remove the cloud copy or your whole account whenever you like. After an account is deleted, a keyed hash of its email address is kept for 12 months with its last usage and coupons, to prevent abuse. Payment records also remain, without a link to the account.
 - **Plans** — Compare Free, Pro, and Max and see current prices and limits at [typenull.app/pricing](https://typenull.app/pricing). Pay monthly or yearly by card or crypto, with coupon codes supported. One subscription works on all platforms.
 - **Invite friends** — Share your 6-character invite code. While the reward program is open, you earn a share of your friends' payments and can withdraw it as USDC on Solana after review.
-- **Account console** — Manage usage, billing, invitations, and sync at [typenull.app/admin](https://typenull.app/admin).
+- **Account console** — Manage usage, billing, invitations, and sync at [typenull.app/admin](https://typenull.app/admin), with insights for today, 7 days, or 30 days.
 
 See the [Privacy Policy](https://typenull.app/privacy) for what is processed and by whom.
 
@@ -223,15 +226,15 @@ Built with **React**, **TypeScript**, **Tailwind CSS**, and **Tauri v2**.
 
 ### 1. Download
 
-Get the latest build from [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest):
+Get the latest version from the [download page](https://typenull.app/downloads) or [GitHub Releases](https://github.com/2040-hub/typenull/releases/latest). The iOS build is only on GitHub Releases.
 
 | Platform | File |
 | --- | --- |
-| **macOS** (Apple Silicon) | `Typenull_<version>_macos_arm64.dmg` |
-| **macOS** (Intel) | `Typenull_<version>_macos_x64.dmg` |
+| **macOS 12+** (Apple Silicon) | `Typenull_<version>_macos_arm64.dmg` |
+| **macOS 12+** (Intel) | `Typenull_<version>_macos_x64.dmg` |
 | **Windows** (x64) | `Typenull_<version>_x64-setup.exe` |
 | **Linux** (x64) | `Typenull_<version>_amd64.AppImage` or `Typenull_<version>_amd64.deb` |
-| **Android** (arm64) | `Typenull_<version>_android_arm64.apk` |
+| **Android 7.0+** (arm64) | `Typenull_<version>_android_arm64.apk` |
 | **iOS** (arm64) | `Typenull_<version>_ios_arm64_unsigned.ipa` (unsigned, sideload required) |
 
 > The macOS and Windows builds are not notarized or code-signed, so your system may show a security warning on first launch.
@@ -240,11 +243,11 @@ Get the latest build from [GitHub Releases](https://github.com/2040-hub/typenull
 
 **With your own keys:** open **Providers & API**, choose an STT and an LLM provider, and enter your API keys. Use **Test connection** to check the LLM. To try dictation without an STT key, select **Browser Web Speech**.
 
-**Without API keys:** open **Account** and sign in with an email code to use hosted AI.
+**Without API keys:** open **Account** and sign in with an email code to use hosted AI. Your plan then appears next to the Typenull name on the home page.
 
 ### 3. Start speaking
 
-- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work. If `Fn` stops responding after an update, turn Typenull off and on in both lists.
+- **Desktop:** press the [global shortcut](#desktop-global-shortcuts) for your platform in any app. On macOS, allow Typenull under **Accessibility** in **Privacy & Security**, and under **Input Monitoring** if macOS asks; without them, `Fn` shortcuts may not work. If `Fn` stops responding after an update, turn Typenull off and on in both lists. If you set up launch at login in version 1.6.3 or earlier, open Typenull once after updating so that it starts silently from then on.
 - **iOS / Android:** enable the **Typenull** keyboard in system settings, then switch to it in any app. On iOS, also turn on **Allow Full Access** to use voice input. After updating Typenull, open the main app once to sync new settings and dictionary rules to the keyboard.
 
 ---
@@ -252,6 +255,7 @@ Get the latest build from [GitHub Releases](https://github.com/2040-hub/typenull
 ## Links & Community
 
 - **Official Website:** [typenull.app](https://typenull.app)
+- **Download:** [typenull.app/downloads](https://typenull.app/downloads)
 - **User Guide:** [typenull.app/docs](https://typenull.app/docs)
 - **Pricing:** [typenull.app/pricing](https://typenull.app/pricing)
 - **Releases:** [GitHub Releases](https://github.com/2040-hub/typenull/releases)
